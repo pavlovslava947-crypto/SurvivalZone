@@ -19,18 +19,6 @@ public class PlayerMovement : MonoBehaviour
         _playerAnim = GetComponent<Animator>();
 
         _spriteRenderer = GetComponent<SpriteRenderer>();
-
-        if (_rb == null)
-        {
-            Debug.LogError("Rigidbody не найден");
-
-            return;
-        }
-
-        if(_playerAnim == null)
-        {
-            Debug.LogError("Animator не найден");
-        }
     }
 
     private void Start()
@@ -49,12 +37,12 @@ public class PlayerMovement : MonoBehaviour
             if(direction < 0.1) _spriteRenderer.flipX = true;
             if (direction > 0.1) _spriteRenderer.flipX = false;
 
-            _playerAnim.SetFloat("Speed", _rb.linearVelocity.magnitude);
+            if(_playerAnim != null) _playerAnim.SetFloat("Speed", _rb.linearVelocity.magnitude);
 
             if(_jumpAction.WasPressedThisFrame() && _isGround)
             {
-                _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
-                _playerAnim.SetTrigger("Jump");
+                if(_rb != null) _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+                if(_playerAnim != null) _playerAnim.SetTrigger("Jump");
             }
         }
     }
@@ -64,7 +52,7 @@ public class PlayerMovement : MonoBehaviour
         if (collision.collider.CompareTag("Ground"))
         {
             _isGround = true;
-            _playerAnim.SetTrigger("Idle");
+           if(_playerAnim != null) _playerAnim.SetTrigger("Idle");
         }
     }
 

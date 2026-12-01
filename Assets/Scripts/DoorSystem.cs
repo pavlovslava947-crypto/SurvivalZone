@@ -1,9 +1,9 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class DoorSystem : MonoBehaviour
 {
     [SerializeField] private ItemCollector _itemCollector;
+    [SerializeField] private ItemData _keyData;
     private ImageFader _imageFader;
     private Animator _animator;
 
@@ -16,13 +16,13 @@ public class DoorSystem : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            bool hasKey = _itemCollector._itemsNames.Contains("Ключ");
+            bool hasKey = _itemCollector._itemsNames.Contains(_keyData.ItemName);
 
             if (hasKey)
             {
-                _animator.SetBool("isOpen", true);
-                StartCoroutine(_imageFader.FadeToBlack());
-                SceneLoader.Instance.SceneLoad("Level2", 2f);
+                if (_animator != null) _animator.SetBool("isOpen", true);
+                if (_imageFader != null) StartCoroutine(_imageFader.FadeToBlack());
+                SceneLoader.Instance.SceneLoad("MainMenu", 2f);
                 // _audioSource.clip = _doorClip;
                 // _audioSource.Play();
             }

@@ -9,6 +9,11 @@ public class SceneLoader : MonoBehaviour
 
     [SerializeField] private GameObject _playerPrefab;
     [SerializeField] private Vector2 _playerPosition;
+    [SerializeField] private bool _loadWithPlayer = false;
+
+    [Header("Для затухания перед загрузкой")]
+
+    [SerializeField] private ImageFader _imageFader;
     
     void Awake()
     {
@@ -19,7 +24,16 @@ public class SceneLoader : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(Instance);
+        DontDestroyOnLoad(gameObject);
+    }
+
+    public void OnPlayButton()
+    {
+        SceneLoad("SampleScene", 2f);
+    }
+    public void OnExitButton()
+    {
+        Application.Quit();
     }
 
     public void SceneLoad(string sceneName)
@@ -36,6 +50,8 @@ public class SceneLoader : MonoBehaviour
 
     private IEnumerator SceneColdown(string sceneName, float coldown)
     {
+        StartCoroutine(_imageFader.FadeToBlack());
+
         yield return new WaitForSeconds(coldown);
 
         SceneManager.LoadSceneAsync(sceneName);
@@ -44,6 +60,8 @@ public class SceneLoader : MonoBehaviour
     public void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, LoadSceneMode mode)
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+
+        if (!_loadWithPlayer) return;
 
         GameObject player = Instantiate(_playerPrefab);
         player.transform.position = _playerPosition;
