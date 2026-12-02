@@ -1,11 +1,18 @@
+using System;
 using UnityEngine;
 
 public class DoorSystem : MonoBehaviour
 {
     [SerializeField] private ItemCollector _itemCollector;
     [SerializeField] private ItemData _keyData;
+
+    [Header("Настройка звкука")]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _doorClip;
+    [SerializeField] private AudioClip _doorLockClip;
     private ImageFader _imageFader;
     private Animator _animator;
+    public event Action OnPlayerWin;
 
     private void Awake()
     {
@@ -22,15 +29,17 @@ public class DoorSystem : MonoBehaviour
             {
                 if (_animator != null) _animator.SetBool("isOpen", true);
                 if (_imageFader != null) StartCoroutine(_imageFader.FadeToBlack());
-                SceneLoader.Instance.SceneLoad("MainMenu", 2f);
-                // _audioSource.clip = _doorClip;
-                // _audioSource.Play();
+
+                OnPlayerWin?.Invoke();
+
+                _audioSource.clip = _doorClip;
+                _audioSource.Play();
             }
 
             else
             {
-                // _audioSource.clip = _dooraLockClip;
-                // _audioSource.Play();
+                _audioSource.clip = _doorLockClip;
+                _audioSource.Play();
             }
         }
     }

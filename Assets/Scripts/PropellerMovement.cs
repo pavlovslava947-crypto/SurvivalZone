@@ -7,7 +7,14 @@ public class PropellerMovement : MonoBehaviour
     [SerializeField] private Transform _twoPoint;
     [SerializeField] private float _speed = 5f;
     [SerializeField] private float _damage = 35f;
+    [SerializeField] private float _maxTime = 1.5f;
+    private float _timer;
     private bool _toggle = false;
+
+    private void Start()
+    {
+        _timer = _maxTime;
+    }
 
     void Update()
     {
@@ -22,13 +29,22 @@ public class PropellerMovement : MonoBehaviour
                 _toggle = !_toggle;
             }
         }
+
+        if(_timer > 0)
+        {
+            _timer -= Time.deltaTime;
+        }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionStay2D(Collision2D collision)
     {
         if(collision.collider.TryGetComponent<IDamageble>(out var damageble))
         {
-            damageble.TakeDamage(_damage);
+            if(_timer <= 0)
+            {
+                damageble.TakeDamage(_damage);
+                _timer = _maxTime;
+            }
         }
     }
 }

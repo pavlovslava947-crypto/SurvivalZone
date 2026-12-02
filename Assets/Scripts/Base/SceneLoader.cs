@@ -24,16 +24,11 @@ public class SceneLoader : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
     }
 
     public void OnPlayButton()
     {
         SceneLoad("SampleScene", 2f);
-    }
-    public void OnExitButton()
-    {
-        Application.Quit();
     }
 
     public void SceneLoad(string sceneName)

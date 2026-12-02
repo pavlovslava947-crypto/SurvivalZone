@@ -16,7 +16,7 @@ public class Cart : MonoBehaviour
     {
         if (collision.CompareTag("Cart"))
         {
-            _wall.SetActive(false);
+            if (_wall != null) _wall.SetActive(false);
 
             if(_spriteRenderer != null) _spriteRenderer.enabled = false;
         }
@@ -26,7 +26,7 @@ public class Cart : MonoBehaviour
     {
         if (collision.CompareTag("Cart"))
         {
-            _wall.SetActive(true);
+           if(_wall != null) _wall.SetActive(true);
 
             if(_spriteRenderer != null) _spriteRenderer.enabled = true;
         }
